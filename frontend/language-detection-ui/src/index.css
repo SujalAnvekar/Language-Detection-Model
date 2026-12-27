@@ -1,0 +1,5 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-width: 320px; font-family: 'DM Sans', sans-serif; }
+button:focus-visible,
+textarea:focus-visible { outline: 3px solid #9a86ff; outline-offset: 3px; }
+::selection { background: #5640d6; color: #fff; }

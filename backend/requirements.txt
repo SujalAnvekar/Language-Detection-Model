@@ -1,4 +1,6 @@
-streamlit
-scikit-learn
+fastapi
+uvicorn
+scikit-learn==1.6.1
 numpy
 pandas
+joblib

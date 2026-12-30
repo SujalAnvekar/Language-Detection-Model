@@ -527,6 +527,59 @@ kbd {
 
 /* Responsive */
 
+/* All sizes: stop content from overflowing */
+.app {
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.navbar,
+.card-header,
+.result-heading,
+.examples-heading {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.textarea-wrapper textarea {
+  min-height: clamp(150px, 28vh, 220px);
+}
+
+.textarea-footer {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.result-language,
+.prediction-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.examples-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Touch screens */
+@media (hover: none) {
+  .keyboard-hint {
+    display: none;
+  }
+
+  .clear-btn,
+  .copy-btn,
+  .detect-btn,
+  .example-btn {
+    min-height: 44px;
+  }
+
+  .detect-btn:hover:not(:disabled),
+  .example-btn:hover {
+    transform: none;
+  }
+}
+
+/* Tablets and phones */
 @media (max-width: 700px) {
   .navbar,
   .main-container,
@@ -534,12 +587,21 @@ kbd {
     width: calc(100% - 28px);
   }
 
+  .navbar {
+    padding: 16px 0;
+  }
+
   .main-container {
-    padding-top: 25px;
+    padding: 20px 0 36px;
+  }
+
+  .hero {
+    margin-bottom: 26px;
   }
 
   .hero h1 {
-    font-size: 38px;
+    font-size: clamp(30px, 9vw, 44px);
+    letter-spacing: -0.5px;
   }
 
   .hero p {
@@ -547,21 +609,25 @@ kbd {
   }
 
   .detection-card {
-    padding: 19px;
+    padding: 18px;
     border-radius: 16px;
   }
 
   .card-header {
-    align-items: flex-start;
     flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .textarea-wrapper textarea {
+    padding: 15px;
   }
 
   .examples-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .features-section {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .primary-result {
@@ -578,22 +644,50 @@ kbd {
   }
 }
 
-@media (max-width: 400px) {
+/* Small phones */
+@media (max-width: 420px) {
+  .nav-brand {
+    font-size: 20px;
+  }
+
   .nav-right {
-    font-size: 10px;
-    padding: 7px;
+    font-size: 11px;
+    padding: 7px 10px;
   }
 
   .action-buttons {
-    align-items: stretch;
     flex-direction: column-reverse;
+    align-items: stretch;
   }
 
-  .detect-btn {
+  .detect-btn,
+  .copy-btn {
     width: 100%;
   }
 
+  .primary-result {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .confidence {
+    align-items: center;
+  }
+
   .examples-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .result-section {
+    animation: none;
+  }
+
+  .progress-fill,
+  .detect-btn,
+  .example-btn {
+    transition: none;
   }
 }
